@@ -1,0 +1,221 @@
+
+/*
+
+#F9F4FF
+#913FFF
+
+*/
+
+
+
+         body {
+            font-family: Arial, sans-serif;
+            color: #913FFF;
+            margin: 0;
+            padding: 0;
+            background-color: #F9F4FF;
+        }
+        header {
+            background-color: #913FFF; /* Colore di sfondo del menu */
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav {
+            display: flex;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            transition: background-color 0.3s;
+            margin: 20px;
+        }
+        nav a:hover {
+            color: #913FFF;
+            background-color: #F9F4FF; /* Colore di sfondo al passaggio del mouse */
+        }
+        .menu-toggle {
+            display: none; /* Nascondi il pulsante di menu per desktop */
+            cursor: pointer;
+            color: white;
+            font-size: 24px;
+        }
+        .menu {
+            display: flex;
+        }
+
+        .image {
+            min-width:64px; 
+            min-height:64px;
+            margin-right:1em;
+            object-fit: contain; /* Mantiene le proporzioni dell'immagine */
+        }
+
+        /* Media Queries per dispositivi mobili */
+        @media (max-width: 768px) {
+            .menu {
+                display: none; /* Nascondi il menu per dispositivi mobili */
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 60px; /* Posiziona il menu sotto l'intestazione */
+                left: 0;
+                background-color: #8F45FF;
+            }
+            .menu.active {
+                display: flex; /* Mostra il menu quando attivo */
+            }
+            .menu-toggle {
+                display: block; /* Mostra il pulsante di menu per dispositivi mobili */
+            }
+        }
+
+        .article-new {
+            background-color: #F9F4FF; /* Colore di sfondo chiaro */
+            padding: 20px; /* Padding per il contenuto */
+            border-radius: 5px; /* Bordi arrotondati */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Ombra leggera */
+            margin: 20px 0; /* Margine superiore e inferiore */
+        }
+
+        .elementLink {
+            margin-bottom: 10px; /* Rimuovi il margine per gli elementi del menu */
+            margin-top: 10px;
+            align-items: center;
+        }
+         nav ul {
+                display: flex;
+                gap: 1em;
+            }
+            @media (max-width: 600px) {
+                .link-container {
+                   justify-content: end; 
+                }
+                .image {
+                    display: none; /* Nascondi l'immagine su schermi più piccoli */
+                }
+
+                .article-new {
+                    padding: 15px; /* Riduci il padding per schermi più piccoli */
+                    font-size: 16px; /* Aumenta la dimensione del font per una migliore leggibilità */
+                }
+                nav ul {
+
+
+                    display: flex;
+                    gap: 1em;
+                    background: #913FFF;
+                    position: absolute;
+                    /* top: 60px; */
+                    right: 10px;
+                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+                    padding: 1em;
+                    justify-items: center;
+                    flex-direction: column;
+                   
+                    top: 60px;
+                    right: 10px;
+                    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+                    padding: 1em;
+                }
+                #menu-toggle {
+                    font-size: 2em;
+                    background: none;
+                    border: none;
+                    cursor: pointer;
+                }
+            }
+        .link-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #913FFF;
+            display: flex;
+            /*justify-content: end;*/
+            padding: 10px 0;
+            z-index: 1000; /* Assicura che il menu sia in primo piano */
+        }
+
+        .section{
+            display: none; /* Nascondi tutte le sezioni di contenuto per impostazione predefinita */
+            /*display: flex; */
+            align-items: flex-start;    
+            gap: 20px;
+            margin: 20px;
+            justify-content:center;
+        }
+
+        .sectionOn {            
+            display: flex; 
+            align-items: flex-start;    
+            gap: 20px;
+            margin: 20px;
+            justify-content:center;
+        }
+
+
+ 
+        .form-container {
+            background-color: F9F4FF;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            margin: auto;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #913FFF;
+        }
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #F9F4FF;
+            border-radius: 4px;
+            box-sizing: border-box; /* Include padding and border in element's total width and height */
+        }
+        input[type="submit"] {
+            background-color: #913FFF;
+            color: #F9F4FF;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        input[type="submit"]:hover {
+            background-color: #913FFF;
+        }
+.burger {
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #F9F4FF;
+}   
+
+.burger:hover {
+    
+    background-color: #F9F4FF;
+}   
+    .message {
+            display: none; /* Nascondi il messaggio inizialmente */
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #F9F4FF;
+            color: #913FFF;
+            border: 1px solid #F9F4FF;
+            border-radius: 5px;
+        }
