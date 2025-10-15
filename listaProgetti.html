@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista di Progetti con Lightbox</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .project {
+            background-color: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .tags {
+            margin-top: 10px;
+        }
+        .tag {
+            display: inline-block;
+            background-color: #007BFF;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            margin-right: 5px;
+        }
+        .project img {
+            max-width: 100%; /* Assicura che l'immagine non superi la larghezza del contenitore */
+            height: auto; /* Mantiene le proporzioni dell'immagine */
+            border-radius: 5px; /* Bordi arrotondati per l'immagine */
+            cursor: pointer; /* Cambia il cursore per indicare che l'immagine è cliccabile */
+        }
+        .filter-container {
+            margin-bottom: 20px;
+        }
+        /* Stili per il lightbox */
+        .lightbox {
+            display: none; /* Nascondi il lightbox per impostazione predefinita */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8); /* Sfondo scuro con trasparenza */
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Lista di Progetti</h1>
+
+<div class="filter-container">
+    <input type="text" id="filterInput" placeholder="Cerca progetti..." onkeyup="filterProjects()">
+</div>
+
+<div id="projects-container"></div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+    let projects = []; // Array per memorizzare i progetti
+
+    // Funzione per caricare i progetti dal file JSON
+    async function loadProjects() {
+        const response = await fetch('projects.json');
+        projects = await response.json(); // Memorizza i progetti nell'array
+        displayProjects(projects); // Mostra tutti i progetti inizialmente
+    }
+
+    // Funzione per visualizzare i progetti
+    function displayProjects(projectsToDisplay) {
+        const container = document.getElementById('projects-container');
+        container.innerHTML = ''; // Pulisci il contenitore
+        projectsToDisplay.forEach(project => {
+            const projectDiv = document.createElement('div');
+            projectDiv.className = 'project';
+            projectDiv.innerHTML = `<div class="project-element">
+                <h2>${project.name}</h2></div><div class="project-element">
+                <img src="${project.image}" alt="${project.name}" onclick="openLightbox('${project.image}')"> <!-- Aggiungi l'immagine con evento onclick --></div><div class="project-element">
+                <p>${project.description}</p></div><div class="project-element">
+                <div class="tags">
+                    ${project.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                </div></div>
+            `;
+            container.appendChild(projectDiv);
+        });
+    }
+
+    // Funzione per filtrare i progetti
+    function filterProjects() {
+        const filterValue = document.getElementById('filterInput').value.toLowerCase();
+        const filteredProjects = projects.filter(project => {
+            return project.name.toLowerCase().includes(filterValue) || 
+                   project.description.toLowerCase().includes(filterValue);
+        });
+        displayProjects(filteredProjects); // Mostra i progetti filtrati
+    }
+
+    // Funzione per aprire il lightbox
+    function openLightbox(imageSrc) {
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        lightboxImg.src = imageSrc; // Imposta l'immagine del lightbox
+        lightbox.style.display = 'flex'; // Mostra il lightbox
+    }
+
+    // Funzione per chiudere il lightbox
+    function closeLightbox() {
+        const lightbox = document.getElementById('lightbox');
+        lightbox.style.display = 'none'; // Nascondi il lightbox
+    }
+
+    // Carica i progetti al caricamento della pagina
+    window.onload = loadProjects;
+</script>
+
+</body>
+</html>

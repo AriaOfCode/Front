@@ -1,0 +1,20 @@
+[
+    {
+        "name": "Progetto 1",
+        "description": "Descrizione del Progetto 1.",
+        "tags": ["HTML", "CSS", "JavaScript"],
+        "image": "images/about.png"
+    },
+    {
+        "name": "Progetto 2",
+        "description": "Descrizione del Progetto 2.",
+        "tags": ["Python", "Flask"],
+        "image": "images/about.png"
+    },
+    {
+        "name": "Progetto 3",
+        "description": "Descrizione del Progetto 3.",
+        "tags": ["React", "Node.js"],
+        "image": "images/about.png"
+    }
+]
