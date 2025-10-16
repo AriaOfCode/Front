@@ -15,6 +15,8 @@
             margin: 10px 0;
             border-radius: 5px;
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+
         }
         .tags {
             margin-top: 10px;
@@ -53,6 +55,9 @@
             max-width: 90%;
             max-height: 90%;
         }
+        .project-element{
+            margin: 10px;
+        }
     </style>
 </head>
 <body>
@@ -63,7 +68,10 @@
     <input type="text" id="filterInput" placeholder="Cerca progetti..." onkeyup="filterProjects()">
 </div>
 
-<div id="projects-container"></div>
+<div id="projects-container">
+    // Contenitore per i progetti caricati dinamicamente
+
+</div>
 
 <!-- Lightbox -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">

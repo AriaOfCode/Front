@@ -1,81 +1,209 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AriaOfCode</title>
-    <meta name="description" content="AriaOfCode Index provides resources and information to help developers improve accessibility and SEO in web projects.">
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
+    <meta
+      name="description"
+      content="AriaOfCode Index provides resources and information to help developers improve accessibility and SEO in web projects."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
     <header>
-        
-        <nav class="link-container" aria-label="Main navigation">
-            <button id="menu-toggle" class="burger " onclick="toggleMenu()">☰ Menu</button>  
-            <ul id="menu-list" style="list-style:none; margin:0; padding:0;">
-                <li  class="elementLink"><a class="link" tabindex="0" role="link"  onclick="showSection('home-section')" aria-label="Vai alla sezione home">Home</a></li>
-                <li class="elementLink"><a class="link" tabindex="0" role="link"  onclick="showSection('about-section')" aria-label="Vai alla sezione about">About</a></li>
-                <li class="elementLink"><a class="link" tabindex="0" role="link"  onclick="showSection('contact-section')" aria-label="Vai alla sezione contact">Contact</a></li>
-
-                    
-            </ul>        
-        </nav>
+      <nav class="link-container" aria-label="Main navigation">
+        <button id="menu-toggle" class="burger" >
+          ☰ Menu
+        </button>
+        <ul id="menu-list" style="list-style: none; margin: 0; padding: 0">
+          <li class="elementLink">
+            <a
+              class="link"
+              tabindex="0"
+              role="link"
+              onclick="showSection('home-section')"
+              aria-label="Vai alla sezione home"
+              >Home</a
+            >
+          </li>
+          <li class="elementLink">
+            <a
+              class="link"
+              tabindex="0"
+              role="link"
+              onclick="showSection('about-section')"
+              aria-label="Vai alla sezione about"
+              >About</a
+            >
+          </li>
+          <li class="elementLink">
+            <a
+              class="link"
+              tabindex="0"
+              role="link"
+              onclick="showSection('contact-section')"
+              aria-label="Vai alla sezione contact"
+              >Contact</a
+            >
+          </li>
+          <li class="elementLink">
+            <a
+              class="link"
+              tabindex="0"
+              role="link"
+              onclick="showSection('projects-section')"
+              aria-label="Vai alla sezione projects"
+              >Projects</a
+            >
+          </li>
+        </ul>
+      </nav>
     </header>
     <main>
-        <section id="home-section" aria-labelledby="home-title"  class="section"  role="region" aria-labelledby="home-heading">
-            <img src="images/home.png" alt="Home icon" style="max-width:621px; max-height:342px; margin-right:1em;">
-            <div>
-                <!-- Add your home section content here -->
-            </div>
-        </section>
-        <section id="about-section" aria-labelledby="article-title" class="section article-new " role="region" aria-labelledby="article-heading"> 
-            <img src="images/article.png" alt="Article icon" class="image" s class="section" >
-            <div role="region" aria-labelledby="info-heading" class="info">
-                <article aria-labelledby="accessibility-seo-title"></article>
-                <h2 id="accessibility-seo-title">Improving Accessibility and SEO</h2>
-                <p>
-                    Accessibility ensures that your website is usable by everyone, including people with disabilities. Use semantic HTML elements, provide alt text for images, and ensure good color contrast.
-                </p>
-                <ul>
-                    <li>Use headings (<code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>) to structure content.</li>
-                    <li>Label form elements clearly.</li>
-                    <li>Use <code>aria</code> attributes where necessary.</li>
-                </ul>
-                <p>
-                    SEO (Search Engine Optimization) helps your site rank better in search engines. Use descriptive titles, meta descriptions, and relevant keywords.
-                </p>
-                <ul>
-                    <li>Include a unique <code>&lt;title&gt;</code> and <code>&lt;meta name="description"&gt;</code> for each page.</li>
-                    <li>Use semantic tags like <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, and <code>&lt;nav&gt;</code>.</li>
-                    <li>Ensure your site loads quickly and is mobile-friendly.</li>
-                </ul>
-            </div>
-        </section>
-        <section id="contact-section" aria-labelledby="contact-title" class="section" role="region" aria-labelledby="contact-heading">
- 
+      <section
+        id="home-section"
+        aria-labelledby="home-title"
+        class="section"
+        role="region"
+        aria-labelledby="home-heading"
+      >
+        <img
+          src="images/home.png"
+          alt="Home icon"
+          style="max-width: 621px; max-height: 342px; margin-right: 1em"
+        />
+        <div>
+          <!-- Add your home section content here -->
+        </div>
+      </section>
+      <section
+        id="about-section"
+        aria-labelledby="article-title"
+        class="section article-new"
+        role="region"
+        aria-labelledby="article-heading"
+      >
+        <img
+          src="images/article.png"
+          alt="Article icon"
+          class="image"
+          s
+          class="section"
+        />
+        <div role="region" aria-labelledby="info-heading" class="info">
+          <article aria-labelledby="accessibility-seo-title"></article>
+          <h2 id="accessibility-seo-title">Improving Accessibility and SEO</h2>
+          <p>
+            Accessibility ensures that your website is usable by everyone,
+            including people with disabilities. Use semantic HTML elements,
+            provide alt text for images, and ensure good color contrast.
+          </p>
+          <ul>
+            <li>
+              Use headings (<code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>)
+              to structure content.
+            </li>
+            <li>Label form elements clearly.</li>
+            <li>Use <code>aria</code> attributes where necessary.</li>
+          </ul>
+          <p>
+            SEO (Search Engine Optimization) helps your site rank better in
+            search engines. Use descriptive titles, meta descriptions, and
+            relevant keywords.
+          </p>
+          <ul>
+            <li>
+              Include a unique <code>&lt;title&gt;</code> and
+              <code>&lt;meta name="description"&gt;</code> for each page.
+            </li>
+            <li>
+              Use semantic tags like <code>&lt;article&gt;</code>,
+              <code>&lt;section&gt;</code>, and <code>&lt;nav&gt;</code>.
+            </li>
+            <li>Ensure your site loads quickly and is mobile-friendly.</li>
+          </ul>
+        </div>
+      </section>
+      <section
+        id="contact-section"
+        aria-labelledby="contact-title"
+        class="section"
+        role="region"
+        aria-labelledby="contact-heading"
+      >
         <div class="form-container">
-            <h2>Contact us</h2>
-            <form id="contactForm" onsubmit="return showMessage(event)">
-                <label for="name">Name:</label>
-                <input type="text" id="name" name="name" aria-required="true"  required>
+          <h2>Contact us</h2>
+          <form id="contactForm" onsubmit="return showMessage(event)">
+            <label for="name">Name:</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              aria-required="true"
+              required autocomplete="name"
+               onchange="erase()"
+            />
 
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email" aria-required="true" required>
+            <label for="email">Email:</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              aria-required="true"
+              required
+              autocomplete="email"
+              onchange="erase()"
+            />
 
-                <label for="message">Message:</label>
-                <textarea id="message" name="message" rows="4" aria-required="true" required></textarea>
+            <label for="message">Message:</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              aria-required="true"
+              required
+              onchange="erase()"
+            ></textarea>
 
-                <input type="submit" value="Send">
-            </form>
-            <div class="message" id="confirmationMessage">Thank you for contacting us!</div>
+            <input type="submit" value="Send" />
+          </form>
+          <div class="message" id="confirmationMessage">
+            Thank you for contacting us!
+          </div>
+        </div>
+      </section>
+      <section
+        id="projects-section"
+        aria-labelledby="projects-title"
+        class="section sectionPro"
+        role="region"
+        aria-labelledby="projects-heading"
+      >
+        <div class="filter-container">
+          <label for="filterInput">Search:</label>
+          <input
+            type="text"
+            id="filterInput"
+            placeholder="Research what you want..."
+            onkeyup="filterProjects()"
+          />
         </div>
 
-        </section>
+        <div id="projects-container">
+          // Contenitore per i progetti caricati dinamicamente
+        </div>
+
+        <!-- Lightbox -->
+        <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+          <img id="lightbox-img" src="" alt="" />
+        </div>
+      </section>
     </main>
     <footer>
-        <p>&copy; 2024 AriaOfCode</p>
+      <p>&copy; 2024 AriaOfCode</p>
     </footer>
-</body>
+  </body>
 
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </html>
